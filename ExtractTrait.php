@@ -136,6 +136,10 @@ trait ExtractTrait
             };
         }
 
+        if (count($matchers) === 1) {
+            return $matchers[0];
+        }
+
         return function ($value) use ($matchers): bool {
             foreach ($matchers as $match) {
                 if (!$match($value)) {
